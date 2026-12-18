@@ -2,7 +2,7 @@
 
 Docker image for a Star Wars Jedi Knight: Jedi Outcast multiplayer server: [JK2MV](https://github.com/mvdevs/jk2mv) 1.4.1 (`jk2mvded`), built from source. Retail 1.02, 1.03 and 1.04 clients (and JK2MV clients) can join.
 
-**No game data is included.** Mount your Jedi Outcast `GameData/base` folder (with `assets0.pk3`, `assets1.pk3`, `assets2.pk3`, `assets5.pk3`) read-only at `/gamedata/base`. The pk3s are linked into a temporary base path at start, so the container works with a read-only root filesystem plus a `/tmp` tmpfs.
+**No game data is included.** Mount your Jedi Outcast `GameData/base` folder (with `assets0.pk3`, `assets1.pk3`, `assets2.pk3`, `assets5.pk3`) read-only at `/gamedata/base`. The pk3s are linked into a temporary base path at start, so the container works with a read-only root filesystem plus an exec-enabled `/tmp` tmpfs (`--tmpfs /tmp:exec`; the server binary runs from there).
 
 - Runs as an unprivileged user and needs no capabilities.
 - `/jk2` is the home path (configs, logs). `base/server.cfg` is created only if missing; it sets voting on and an FFA map rotation.
@@ -13,7 +13,7 @@ Docker image for a Star Wars Jedi Knight: Jedi Outcast multiplayer server: [JK2M
 ```sh
 docker run -d --name jk2 -p 28070:28070/udp \
   -v /path/to/JediOutcast/GameData/base:/gamedata/base:ro -v /path/to/jk2-data:/jk2 \
-  --read-only --tmpfs /tmp --cap-drop=ALL --security-opt=no-new-privileges:true \
+  --read-only --tmpfs /tmp:exec --cap-drop=ALL --security-opt=no-new-privileges:true \
   -e HOSTNAME="My JK2 server" ghcr.io/danpowell88/jk2mv-server:latest
 ```
 
