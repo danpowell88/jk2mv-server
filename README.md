@@ -26,3 +26,8 @@ docker run -d --name jk2 -p 28070:28070/udp \
 | `MAXCLIENTS` | `16` | Player slots |
 | `EXTRA_ARGS` | | Extra `+set`/`+exec` arguments |
 Server version advertised to retail clients is set by `mv_serverversion` in `server.cfg` (default `1.04`, the GOG/Steam version).
+
+## Server-side mods (e.g. SaberMod)
+
+Put the mod folder in the home path (`/jk2/<Mod>/`, e.g. the contents of [SaberMod](https://github.com/aufau/SaberMod/releases)'s release zip as `/jk2/SaberMod/`) and set `EXTRA_ARGS="+set fs_game <Mod>"`. The mod's own `server.cfg` in that folder is then executed instead of `base/server.cfg`. SaberMod needs `mv_serverversion "1.04"`; set `mv_httpdownloads 0` unless you also forward JK2MV's HTTP download port.
+
